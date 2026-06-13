@@ -1,13 +1,8 @@
 def Linear_Search(arr,item):
-    index=1
-    for i in arr:
-        if i==item:
-            return "found in position {}".format(index)
-        index+=1
+    for i in range(len(arr)):
+        if arr[i]==item:
+            return "found in position {}".format(i+1)
     return "not found"
-
-
-
 arr=[]
 arr_limit=int(input("Enter no of items in the list : "))
 print("Enter each no : ")

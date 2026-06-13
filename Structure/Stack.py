@@ -1,45 +1,57 @@
-def push(ite):
-    print(f"{ite} pushed into array.")
-    array.append(ite)
-def pop():
-    if len(array)==0:
-        print("Stack is empty.")
+def stack_push(val):
+    stack.append(val)
+    print(f'{val} push into stack succesfully !.'.upper())
+
+def stack_pop():
+    if len(stack)==0:
+        print('Stack is empty !.'.upper())
     else:
-        print(f"{array[-1]} Item removed.")
-        array.pop()
-def display():
-    print(array)
-def is_empty():
-    if len(array)==0:
-        print("Stack is empty.")
-def top():
-    print(f"array[0] is top of stack.")
+        val=stack.pop()
+        print(f'{val} pop from stack succesfully !.'.upper())
 
+def stack_display():
+    if len(stack)==0:
+        print('stack is empty !.'.upper())
+    else:
+        print('elements : '.upper(),end='-> ')
+        for i in range(len(stack)):
+            print(stack[i],end=' ')
+        print()
 
-array=[]
+def stack_top_element():
+    if len(stack)==0:
+        print('stack is empty !.'.upper())
+    else:
+        print(f'{stack[-1]} is the top element !.'.upper())
+
+def stack_is_empty():
+    if len(stack)==0:
+        print("Stack is empty.".upper())
+    else:
+        print('stack is not empty !.'.upper())
+
+stack=[]
 run=True
 while run:
-    print("*" * 10+"\nStack Operations\n"+"*" * 10)
-    print("1.Push()\n2.Pop()\n3.View()\n4.Top()\n5.IsEmpty()\n6.Exit()")
-    choice=int(input("Enter your choice : "))
+    print('Stack Operations'.center(30,'-').upper())
+    print("1.Push\n2.Pop\n3.Display\n4.Top element\n5.Is Empty\n6.Exit".upper())
+    choice=int(input("Enter your choice : ".upper()))
     if choice==1:
-        item=int(input("Enter the item : "))
-        push(item)
+        val=int(input("Enter the value : ".upper()))
+        stack_push(val)
     elif choice==2:
-        pop()
+        stack_pop()
     elif choice==3:
-        display()
+        stack_display()
     elif choice==4:
-        top()
+        stack_top_element()
     elif choice==5:
-        is_empty()
+        stack_is_empty()
     elif choice==6:
-        print()
         exit()
     else:
-        print("Invalid choice !.")
-
-    run=input("Do you want to continue (y / n) ? :  ")
+        print("Invalid choice !.".upper())
+    run=input("Do you want to continue (y / n) ? :  ".upper())
     run=True if run=='y' else False
 
 

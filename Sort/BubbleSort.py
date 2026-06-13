@@ -6,10 +6,9 @@ def Bubble_Sort(leng,arr):
     return arr
 
 arr=[]
-leng=int(input("Enter no of item in array : "))
+n=int(input("Enter no of item in array : "))
 print("Enter each items ")
-for i in range (leng):
-    item=int(input("Enter item at position {} : ".format(i)))
-    arr.append(item)
-result=Bubble_Sort(leng,arr)
+for i in range (n):
+    arr.append(int(input("Enter item at position {} : ".format(i+1))))
+result=Bubble_Sort(n,arr)
 print(result)
